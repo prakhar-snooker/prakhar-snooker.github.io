@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prakhar — AI / ML Engineer</title>
+<meta name="description" content="Prakhar — an AI & ML engineer who builds products end to end, from LLM and RAG systems to enterprise software used by 400+ people a day.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23131210'/%3E%3Ctext x='50%25' y='52%25' dy='.35em' text-anchor='middle' font-family='Arial' font-weight='800' font-size='42' fill='%23F2B03D'%3EP%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#131210">
+<meta property="og:title" content="Prakhar — AI / ML Engineer">
+<meta property="og:description" content="AI & ML engineer building products end to end — from LLM & RAG systems to enterprise software used by 400+ people daily.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   PRAKHAR — single-file portfolio. Everything is in this one
+   file on purpose: no separate CSS/JS folders to lose, so it
+   always renders when you double-click it.
+   To re-theme: edit the 9 colour values in :root below.
+   ============================================================ */
+:root{
+  --paper:#131210; --paper-2:#1B1915; --paper-3:#24211A;
+  --ink:#F1ECE1; --ink-2:#A19A88;
+  --line:rgba(241,236,225,.13);
+  --accent:#F2B03D; --accent-2:#E8863C; --accent-ink:#F5BE5B;
+  --font-display:"Bricolage Grotesque",system-ui,sans-serif;
+  --font-body:"Newsreader",Georgia,serif;
+  --font-mono:"Space Mono",ui-monospace,Menlo,monospace;
+  --wrap:1240px; --gut:clamp(20px,5vw,64px);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}*{margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);
+  font-size:clamp(16px,1.05vw,18px);line-height:1.55;-webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+::selection{background:var(--accent);color:#131210}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(80vw 60vw at 88% -12%,rgba(242,176,61,.10),transparent 55%),
+  radial-gradient(70vw 60vw at -10% 108%,rgba(232,134,60,.07),transparent 55%)}
+.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gut)}
+.tag{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.tag--accent{color:var(--accent-ink)}
+.section{position:relative;z-index:1;padding-block:clamp(56px,8vw,120px)}
+.section__head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;
+  flex-wrap:wrap;padding-bottom:28px;margin-bottom:48px;border-bottom:1px solid var(--line)}
+.section__title{font-family:var(--font-display);font-weight:700;font-size:clamp(2rem,5vw,3.4rem);line-height:.98;letter-spacing:-.02em}
+.section__index{font-family:var(--font-mono);font-size:.8rem;color:var(--accent-ink);letter-spacing:.1em}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:16px;padding:14px var(--gut);background:color-mix(in srgb,var(--paper) 82%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav__mark{font-family:var(--font-mono);font-weight:700;font-size:.95rem}
+.nav__mark span{color:var(--accent)}
+.nav__menu{display:flex;align-items:center;gap:clamp(14px,2vw,30px)}
+.nav__menu>a{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-2);padding:6px 0;position:relative;transition:color .25s var(--ease)}
+.nav__menu>a .n{display:none}
+.nav__menu>a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--accent);transition:right .3s var(--ease)}
+.nav__menu>a:hover{color:var(--ink)}
+.nav__menu>a:hover::after{right:0}
+.nav__menu-resume{display:none}
+.nav__resume{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--ink);border-radius:100px;padding:8px 16px;transition:background .25s var(--ease),color .25s var(--ease)}
+.nav__resume:hover{background:var(--ink);color:var(--paper)}
+.nav__toggle{display:none;width:30px;height:30px;position:relative;z-index:46}
+.nav__toggle span{position:absolute;left:3px;right:3px;height:2px;background:var(--ink);transition:transform .3s var(--ease)}
+.nav__toggle span:nth-child(1){top:9px}.nav__toggle span:nth-child(2){bottom:9px}
+body.menu-open .nav__toggle span:nth-child(1){transform:translateY(5px) rotate(45deg)}
+body.menu-open .nav__toggle span:nth-child(2){transform:translateY(-5px) rotate(-45deg)}
+@media (max-width:900px){
+  .nav{backdrop-filter:none;background:var(--paper)}
+  .nav__resume{display:none}.nav__toggle{display:block}
+  .nav__menu{position:fixed;inset:0;z-index:45;background:var(--paper);flex-direction:column;
+    justify-content:center;align-items:flex-start;gap:0;padding:84px var(--gut) 32px;overflow-y:auto;
+    transform:translateY(-100%);transition:transform .5s var(--ease)}
+  body.menu-open .nav__menu{transform:translateY(0)}
+  .nav__menu>a{font-family:var(--font-display);font-weight:700;font-size:clamp(1.6rem,8vw,2.6rem);
+    letter-spacing:-.02em;line-height:1.1;color:var(--ink);width:100%;border-bottom:1px solid var(--line);padding:14px 0}
+  .nav__menu>a::after{display:none}
+  .nav__menu>a .n{display:inline;font-family:var(--font-mono);font-size:.8rem;color:var(--accent);vertical-align:super;margin-right:12px}
+  .nav__menu-resume{display:block;color:var(--accent-ink)}
+}
+
+/* HERO */
+.hero{position:relative;z-index:1;padding-top:clamp(28px,5vw,60px);padding-bottom:clamp(40px,6vw,80px)}
+.hero__meta{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:22px;
+  border-bottom:1px solid var(--line);margin-bottom:clamp(24px,4vw,44px)}
+.hero__name{font-family:var(--font-display);font-weight:800;font-size:clamp(3.6rem,15vw,13rem);line-height:.84;letter-spacing:-.035em}
+.hero__name .amp{color:var(--accent)}
+.hero__lower{display:grid;grid-template-columns:1fr auto;gap:clamp(24px,5vw,72px);align-items:end;margin-top:clamp(28px,4vw,52px)}
+.hero__intro{max-width:42ch;font-size:clamp(1.1rem,1.6vw,1.5rem);line-height:1.5;color:var(--ink)}
+.hero__intro em{font-style:italic;color:var(--accent-ink)}
+.hero__portrait{width:clamp(180px,22vw,300px);aspect-ratio:3/4;border:1px solid var(--line);border-radius:2px;
+  background:radial-gradient(120% 90% at 50% 0%,rgba(242,176,61,.22),transparent 60%),linear-gradient(160deg,var(--paper-3),var(--paper-2));
+  position:relative;overflow:hidden;display:grid;place-items:center}
+.hero__portrait::before{content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,rgba(241,236,225,.05) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+.hero__portrait__mono{font-family:var(--font-display);font-weight:800;font-size:clamp(4rem,9vw,7rem);line-height:1;color:var(--accent);position:relative}
+.hero__portrait__label{position:absolute;left:14px;bottom:12px;font-family:var(--font-mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2)}
+.hero__scroll{display:inline-flex;align-items:center;gap:10px;margin-top:clamp(32px,5vw,60px);
+  font-family:var(--font-mono);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2)}
+.hero__scroll .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:bob 1.6s var(--ease) infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+@media (max-width:900px){.hero__lower{grid-template-columns:1fr;align-items:start}.hero__portrait{width:220px;order:-1}}
+
+/* MARQUEE */
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding-block:22px}
+.marquee__track{display:flex;width:max-content;animation:slide 32s linear infinite}
+.marquee__track span{font-family:var(--font-display);font-weight:700;font-size:clamp(1.4rem,3.4vw,2.6rem);
+  letter-spacing:-.02em;padding-inline:clamp(20px,3vw,44px);white-space:nowrap}
+.marquee__track .sep{color:var(--accent)}
+@keyframes slide{to{transform:translateX(-50%)}}
+.marquee:hover .marquee__track{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.marquee__track{animation:none}}
+
+/* ABOUT */
+.lede{font-size:clamp(1.4rem,3vw,2.2rem);line-height:1.35;letter-spacing:-.01em;max-width:24ch}
+.prose p{margin-bottom:1.1em;max-width:64ch}.prose p:last-child{margin-bottom:0}
+.prose strong{color:var(--ink)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px)}
+@media (max-width:780px){.two-col{grid-template-columns:1fr}}
+.facts{list-style:none;padding:0}
+.facts li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.facts .k{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.facts .v{text-align:right}
+
+/* PROJECTS */
+.projects{list-style:none;padding:0}
+.project{display:grid;grid-template-columns:64px 1fr auto;gap:clamp(16px,3vw,40px);align-items:start;
+  padding:clamp(22px,3vw,36px) 0;border-top:1px solid var(--line);transition:padding-left .35s var(--ease)}
+.projects .project:last-child{border-bottom:1px solid var(--line)}
+.project__no{font-family:var(--font-mono);font-size:.85rem;color:var(--accent-ink);padding-top:.5em}
+.project__title{display:block;font-family:var(--font-display);font-weight:700;font-size:clamp(1.5rem,4vw,2.6rem);line-height:1.02;letter-spacing:-.02em}
+.project__desc{display:block;font-size:1rem;color:var(--ink-2);margin-top:12px;max-width:62ch}
+.project__stack{display:block;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.06em;color:var(--accent-ink);margin-top:12px;text-transform:uppercase}
+.project__tags{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);text-align:right;white-space:nowrap;padding-top:.5em}
+.project__arrow{display:inline-block;transition:transform .35s var(--ease)}
+.project:hover{padding-left:14px}
+.project:hover .project__title{color:var(--accent-ink)}
+.project:hover .project__arrow{transform:translate(6px,-6px)}
+@media (max-width:720px){.project{grid-template-columns:40px 1fr}.project__tags{display:none}}
+
+/* EXPERIENCE */
+.xp{list-style:none;padding:0}
+.xp__item{display:grid;grid-template-columns:220px 1fr;gap:clamp(20px,4vw,56px);padding:clamp(24px,3.5vw,44px) 0;border-top:1px solid var(--line)}
+.xp__item:last-child{border-bottom:1px solid var(--line)}
+.xp__when{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.08em;color:var(--ink-2)}
+.xp__co{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.08em;color:var(--accent-ink);margin-top:8px;text-transform:uppercase}
+.xp__role{font-family:var(--font-display);font-weight:700;font-size:clamp(1.35rem,3vw,2rem);letter-spacing:-.015em;line-height:1.05}
+.xp__body{margin-top:12px;color:var(--ink);max-width:70ch}
+.xp__body ul{margin:10px 0 0;padding-left:1.1em}
+.xp__body li{margin-bottom:.5em}
+@media (max-width:720px){.xp__item{grid-template-columns:1fr;gap:10px}}
+
+/* LISTS (achievements / extra) */
+.ec{list-style:none;padding:0}
+.ec__item{padding:clamp(20px,3vw,34px) 0;border-top:1px solid var(--line)}
+.ec__item:last-child{border-bottom:1px solid var(--line)}
+.ec__title{font-family:var(--font-display);font-weight:700;font-size:clamp(1.25rem,3vw,1.8rem);letter-spacing:-.015em}
+.ec__when{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.08em;color:var(--accent-ink);text-transform:uppercase;margin:8px 0 12px;display:inline-block}
+.ec__body{max-width:70ch;color:var(--ink)}
+
+/* CONTACT */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px)}
+@media (max-width:820px){.contact{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:8px;margin-bottom:22px}
+.field label{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.field input,.field textarea{font-family:var(--font-body);font-size:1.05rem;color:var(--ink);background:transparent;
+  border:0;border-bottom:1px solid var(--ink);padding:8px 0;resize:vertical}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--accent)}
+.btn{font-family:var(--font-mono);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;
+  border:1px solid var(--ink);border-radius:100px;padding:14px 28px;align-self:flex-start;
+  transition:background .25s var(--ease),color .25s var(--ease),transform .2s var(--ease)}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:#131210}
+.btn:active{transform:translateY(1px)}
+.form__note{font-family:var(--font-mono);font-size:.76rem;color:var(--accent-ink);margin-top:14px;min-height:1.2em}
+.contact__links{list-style:none;padding:0}
+.contact__links li{border-top:1px solid var(--line);padding:18px 0}
+.contact__links li:last-child{border-bottom:1px solid var(--line)}
+.contact__links .k{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);display:block;margin-bottom:6px}
+.contact__links a,.contact__links .v{font-family:var(--font-display);font-weight:700;font-size:clamp(1.15rem,2.4vw,1.6rem);letter-spacing:-.01em}
+.contact__links a:hover{color:var(--accent-ink)}
+
+/* FOOTER */
+.footer{position:relative;z-index:1;border-top:1px solid var(--line);padding-block:clamp(40px,6vw,72px)}
+.footer__grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
+.footer__big{font-family:var(--font-display);font-weight:800;font-size:clamp(2.4rem,9vw,6rem);letter-spacing:-.03em;line-height:.9}
+.footer__big span{color:var(--accent)}
+.footer__meta{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;color:var(--ink-2);text-align:right}
+.footer__meta a{color:var(--ink)}.footer__meta a:hover{color:var(--accent-ink)}
+
+.skip{position:absolute;left:-999px;top:8px;z-index:100;background:var(--ink);color:var(--paper);padding:8px 14px;font-family:var(--font-mono);font-size:.8rem}
+.skip:focus{left:8px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero__scroll .dot{animation:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+
+<header class="nav">
+  <a class="nav__mark" href="#top">prakhar<span>/</span></a>
+  <nav class="nav__menu" id="menu" aria-label="Primary">
+    <a href="#top"><span class="n">01</span>Home</a>
+    <a href="#about"><span class="n">02</span>About</a>
+    <a href="#projects"><span class="n">03</span>Projects</a>
+    <a href="#experience"><span class="n">04</span>Experience</a>
+    <a href="#more"><span class="n">05</span>Beyond Work</a>
+    <a href="#contact"><span class="n">06</span>Contact</a>
+    <a class="nav__menu-resume" href="Prakhar-Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+  </nav>
+  <a class="nav__resume" href="Prakhar-Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+  <button class="nav__toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div class="hero__meta">
+      <span class="tag">AI · ML · Product</span>
+      <span class="tag">Noida, India — 28.53° N</span>
+      <span class="tag tag--accent">Portfolio · 2026</span>
+    </div>
+    <h1 class="hero__name"><span class="reveal">PRAKHAR<span class="amp">.</span></span></h1>
+    <div class="hero__lower">
+      <div>
+        <p class="hero__intro reveal">
+          I'm an AI &amp; ML engineer who builds products end to end — from
+          <em>LLM &amp; RAG systems</em> and fine-tuned models to enterprise
+          software used by 400+ people a day.
+        </p>
+        <a class="hero__scroll" href="#projects"><span class="dot"></span> Scroll to view work</a>
+      </div>
+      <!-- To use a photo: replace this block with <img class="hero__portrait" src="prakhar.jpg" alt="Prakhar"> -->
+      <div class="hero__portrait reveal" role="img" aria-label="Prakhar">
+        <span class="hero__portrait__mono">P</span>
+        <span class="hero__portrait__label">Prakhar — AI / ML</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Python</span><span class="sep">/</span>
+      <span>LLMs</span><span class="sep">/</span>
+      <span>RAG</span><span class="sep">/</span>
+      <span>LangChain</span><span class="sep">/</span>
+      <span>LangGraph</span><span class="sep">/</span>
+      <span>AI Agents</span><span class="sep">/</span>
+      <span>C# · ASP.NET</span><span class="sep">/</span>
+      <span>SQL Server</span><span class="sep">/</span>
+      <span>Docker</span><span class="sep">/</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="section wrap" id="about">
+    <div class="section__head">
+      <h2 class="section__title reveal">About</h2>
+      <span class="section__index">02 / 06</span>
+    </div>
+    <p class="lede reveal" style="margin-bottom:56px">An AI &amp; ML engineer who likes the whole arc — from the model to the shipped product people actually use.</p>
+    <div class="two-col">
+      <div class="prose reveal">
+        <p>I graduated in Artificial Intelligence &amp; Machine Learning from Ajay Kumar Garg Engineering College, and I build across the stack: LLM and RAG systems, fine-tuned small language models, and the backend software that runs a business.</p>
+        <p>As an Application Developer at <strong>Polyplex</strong>, I design in-house ERP modules in C# and ASP.NET Core and onboarded 400+ users onto a new system. Alongside that I build AI projects end to end — retrieval pipelines, agents, and ML systems for real finance and logistics problems.</p>
+        <p>What ties it together is a bias for shipping: find the real problem, build the smallest thing that solves it, and measure whether it worked. Right now I'm most excited about generative AI — LLMs, RAG, and agent development.</p>
+      </div>
+      <div class="reveal">
+        <ul class="facts">
+          <li><span class="k">Based in</span><span class="v">Noida, India</span></li>
+          <li><span class="k">Focus</span><span class="v">AI / ML · Backend</span></li>
+          <li><span class="k">Degree</span><span class="v">B.Tech AI &amp; ML, AKGEC</span></li>
+          <li><span class="k">CGPA</span><span class="v">7.49</span></li>
+          <li><span class="k">Stack</span><span class="v">Python · LangChain · C#</span></li>
+          <li><span class="k">Interests</span><span class="v">GenAI · Agents · RAG</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section wrap" id="projects">
+    <div class="section__head">
+      <h2 class="section__title reveal">Projects</h2>
+      <span class="section__index">03 / 06</span>
+    </div>
+    <p class="lede reveal" style="margin-bottom:40px">Things I've built — from agentic AI systems to ML pipelines solving real operational problems.</p>
+    <ul class="projects">
+      <li class="project reveal">
+        <span class="project__no">01</span>
+        <span>
+          <span class="project__title">Cold-Chain Logistics AI Assistant</span>
+          <span class="project__desc">Dockerised a legacy SQL Server fleet database and built a Python pipeline ingesting 32,000+ IoT records. A LangGraph agent unifies SQL telemetry, a weather API, and RAG search over compliance SOPs (BAAI/bge-m3 embeddings + Pinecone), all through a read-only DB user.</span>
+          <span class="project__stack">Python · LangGraph · LangChain · Pinecone · SQL Server · Docker</span>
+        </span>
+        <span class="project__tags">Agentic AI · 2025 <span class="project__arrow">↗</span></span>
+      </li>
+      <li class="project reveal">
+        <span class="project__no">02</span>
+        <span>
+          <span class="project__title">Vendor Invoice Intelligence System</span>
+          <span class="project__desc">An end-to-end ML system supporting finance operations for 500+ ERP vendors. A tuned Random Forest classifier flags invoices with PO mismatches and receiving delays, while freight costs are predicted by auto-selecting the best of Linear Regression, Decision Tree, and Random Forest by MAE.</span>
+          <span class="project__stack">Python · Scikit-learn · Pandas · SQL · Streamlit · Plotly</span>
+        </span>
+        <span class="project__tags">Machine Learning · 2025 <span class="project__arrow">↗</span></span>
+      </li>
+      <li class="project reveal">
+        <span class="project__no">03</span>
+        <span>
+          <span class="project__title">RAG-Based LLM Chatbot</span>
+          <span class="project__desc">A Retrieval-Augmented Generation chatbot for document Q&amp;A — upload a PDF and ask. Built with LangChain and LLaMA 3.2, semantic retrieval via Hugging Face BGE embeddings and Qdrant vector search, wrapped in a responsive Streamlit app with real-time conversational search.</span>
+          <span class="project__stack">LangChain · LLaMA 3.2 · Qdrant · Hugging Face · Streamlit</span>
+        </span>
+        <span class="project__tags">LLM · 2025 <span class="project__arrow">↗</span></span>
+      </li>
+      <li class="project reveal">
+        <span class="project__no">04</span>
+        <span>
+          <span class="project__title">Offline Invoice Extraction Assistant</span>
+          <span class="project__desc">Fine-tuned Qwen2.5-1.5B with QLoRA on 1,000 synthetic Indian vendor invoices to extract GST, PO, and line-item details as structured JSON. Quantised to 4-bit GGUF and served fully offline with Ollama, FastAPI, and Docker — no external API calls.</span>
+          <span class="project__stack">Python · Unsloth · QLoRA · Ollama · FastAPI · Docker</span>
+        </span>
+        <span class="project__tags">Fine-tuned SLM · 2025 <span class="project__arrow">↗</span></span>
+      </li>
+      <li class="project reveal">
+        <span class="project__no">05</span>
+        <span>
+          <span class="project__title">Resume Fit — AI Resume–Job Matcher</span>
+          <span class="project__desc">An AI tool that scores resume–job-description match from 0–100 for PDF and DOCX resumes. A Logistic Regression model trained on semantic similarity, skill overlap, keyword coverage, and experience-match features across 24 job categories, with GPT-4o-mini flagging missing skills and rewriting weak bullets without inventing facts.</span>
+          <span class="project__stack">Python · Scikit-learn · GPT-4o-mini · NLP</span>
+        </span>
+        <span class="project__tags">LLM · ML · 2025 <span class="project__arrow">↗</span></span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section wrap" id="experience">
+    <div class="section__head">
+      <h2 class="section__title reveal">Experience</h2>
+      <span class="section__index">04 / 06</span>
+    </div>
+    <ul class="xp">
+      <li class="xp__item reveal">
+        <div>
+          <div class="xp__when">Mar 2025 — Present</div>
+          <div class="xp__co">Polyplex Corporation</div>
+        </div>
+        <div>
+          <h3 class="xp__role">Associate — Application Developer</h3>
+          <div class="xp__body">
+            <ul>
+              <li>Developed and enhanced in-house ERP modules using C#, ASP.NET Core, SQL Server, and REST APIs, improving process automation and application performance.</li>
+              <li>Delivered end-user training and post-implementation support for a new in-house ERP, onboarding 400+ users at the Bazpur Plant with minimal operational disruption.</li>
+              <li>Resolved production issues and built complex reports from scratch, including E-Invoice and E-Way Bill generation through the Clear interface.</li>
+            </ul>
+          </div>
+        </div>
+      </li>
+      <li class="xp__item reveal">
+        <div>
+          <div class="xp__when">Jun 2024 — Sep 2024</div>
+          <div class="xp__co">Tohfakart</div>
+        </div>
+        <div>
+          <h3 class="xp__role">Founder's Office Intern</h3>
+          <div class="xp__body">
+            <ul>
+              <li>Spearheaded the launch of a Pause Subscription feature, reducing customer churn by 13% for the walking service across 4 cities.</li>
+              <li>Revamped user notification journeys using behavioural insights, driving a 21% increase in engagement and click-through rates.</li>
+              <li>Prepared sales and performance reports from customer and business data to enable informed strategic decisions.</li>
+            </ul>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- BEYOND WORK: achievements + extra-curricular -->
+  <section class="section wrap" id="more">
+    <div class="section__head">
+      <h2 class="section__title reveal">Beyond Work</h2>
+      <span class="section__index">05 / 06</span>
+    </div>
+
+    <p class="tag tag--accent reveal" style="display:block;margin-bottom:18px">Achievements</p>
+    <ul class="ec" style="margin-bottom:64px">
+      <li class="ec__item reveal">
+        <h3 class="ec__title">Revived a stalled customer portal → production</h3>
+        <p class="ec__body">Took a non-live customer portal to production using C# and .NET with a service-based architecture, serving plant masters across 6–7 global plant locations.</p>
+      </li>
+      <li class="ec__item reveal">
+        <h3 class="ec__title">Smart India Hackathon (SIH) 2024 — Shortlisted</h3>
+        <p class="ec__body">Selected among the shortlisted teams in the college internal round, working in a 4-member team on problem analysis, solution design, and presentation.</p>
+      </li>
+    </ul>
+
+    <p class="tag tag--accent reveal" style="display:block;margin-bottom:18px">Extra-Curricular</p>
+    <ul class="ec">
+      <li class="ec__item reveal">
+        <h3 class="ec__title">ISTE — Indian Society for Technical Education</h3>
+        <span class="ec__when">Jul 2024 — May 2025</span>
+        <p class="ec__body">Led campus recruitment drives and event promotion to grow student participation, and organised a technical workshop for 130+ students covering cloud computing, blockchain, and UI/UX design.</p>
+      </li>
+      <li class="ec__item reveal">
+        <h3 class="ec__title">Team Leader · Saksham Inter-Branch Sports</h3>
+        <span class="ec__when">Dec 2024 — Jan 2025</span>
+        <p class="ec__body">Led the AI &amp; ML branch team in the 8-Ball Pool tournament, owning strategy and coordination — and guided the team to the gold medal in the inter-branch championship.</p>
+      </li>
+      <li class="ec__item reveal">
+        <h3 class="ec__title">RANN — KIET Annual Sports</h3>
+        <span class="ec__when">2023 · 2024 · 2025</span>
+        <p class="ec__body">Won gold three years running — a small monument to consistency, discipline, and performing under competition.</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section wrap" id="contact">
+    <div class="section__head">
+      <h2 class="section__title reveal">Contact</h2>
+      <span class="section__index">06 / 06</span>
+    </div>
+    <p class="lede reveal" style="margin-bottom:56px">Open to roles in AI/ML and product — and always up for a conversation about building with LLMs. Say hello.</p>
+    <div class="contact">
+      <form id="contactForm" class="reveal" data-to="prakhar131102@gmail.com" novalidate>
+        <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="message">Message</label><textarea id="message" name="message" rows="4" required></textarea></div>
+        <button class="btn" type="submit">Send message</button>
+        <p class="form__note" role="status" aria-live="polite"></p>
+      </form>
+      <div class="reveal">
+        <ul class="contact__links">
+          <li><span class="k">Email</span><a href="mailto:prakhar131102@gmail.com">prakhar131102@gmail.com</a></li>
+          <li><span class="k">Phone</span><a href="tel:+919027596715">+91 90275 96715</a></li>
+          <li><span class="k">GitHub</span><a href="https://github.com/prakhar-snooker" target="_blank" rel="noopener">@prakhar-snooker ↗</a></li>
+          <!-- Replace # with your LinkedIn profile URL -->
+          <li><span class="k">LinkedIn</span><a href="#" target="_blank" rel="noopener">Add your profile ↗</a></li>
+          <li><span class="k">Résumé</span><a href="Prakhar-Resume.pdf" target="_blank" rel="noopener">Download PDF ↗</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer wrap">
+  <div class="footer__grid">
+    <div class="footer__big">LET'S<br>TALK<span>.</span></div>
+    <div class="footer__meta">
+      <a href="mailto:prakhar131102@gmail.com">prakhar131102@gmail.com</a><br>
+      <a href="https://github.com/prakhar-snooker" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="#contact">Contact</a><br><br>
+      © <span id="year">2026</span> Prakhar
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var toggle=document.querySelector(".nav__toggle");
+  if(toggle){
+    toggle.addEventListener("click",function(){
+      document.body.classList.toggle("menu-open");
+      toggle.setAttribute("aria-expanded",document.body.classList.contains("menu-open")?"true":"false");
+    });
+    document.querySelectorAll(".nav__menu a").forEach(function(a){
+      a.addEventListener("click",function(){document.body.classList.remove("menu-open");});
+    });
+  }
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reveals=document.querySelectorAll(".reveal");
+  if(reduce||!("IntersectionObserver" in window)){reveals.forEach(function(el){el.classList.add("in");});}
+  else{
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});
+    },{threshold:0.12,rootMargin:"0px 0px -8% 0px"});
+    reveals.forEach(function(el){io.observe(el);});
+  }
+  var track=document.querySelector(".marquee__track");
+  if(track){track.innerHTML+=track.innerHTML;}
+  var form=document.getElementById("contactForm");
+  if(form){
+    form.addEventListener("submit",function(ev){
+      ev.preventDefault();
+      var note=form.querySelector(".form__note");
+      var name=(form.querySelector("#name")||{}).value||"";
+      var email=(form.querySelector("#email")||{}).value||"";
+      var message=(form.querySelector("#message")||{}).value||"";
+      if(!name.trim()||!email.trim()||!message.trim()){if(note)note.textContent="Add your name, email, and a message first.";return;}
+      var to=form.getAttribute("data-to")||"";
+      var subject=encodeURIComponent("Portfolio enquiry from "+name);
+      var body=encodeURIComponent(message+"\n\n— "+name+" ("+email+")");
+      window.location.href="mailto:"+to+"?subject="+subject+"&body="+body;
+      if(note)note.textContent="Opening your email app…";
+    });
+  }
+  var y=document.getElementById("year");if(y)y.textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
